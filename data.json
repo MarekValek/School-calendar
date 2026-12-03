@@ -1,0 +1,121 @@
+{
+  "predmety": [
+    {
+      "id": "mat",
+      "nazev": "Matematika",
+      "zkratka": "M",
+      "barva": "#4f46e5"
+    },
+    {
+      "id": "cj",
+      "nazev": "Český jazyk",
+      "zkratka": "ČJ",
+      "barva": "#0ea5e9"
+    },
+    {
+      "id": "aj",
+      "nazev": "Angličtina",
+      "zkratka": "AJ",
+      "barva": "#10b981"
+    },
+    {
+      "id": "dej",
+      "nazev": "Dějepis",
+      "zkratka": "D",
+      "barva": "#f59e0b"
+    },
+    {
+      "id": "fyz",
+      "nazev": "Fyzika",
+      "zkratka": "FY",
+      "barva": "#8b5cf6"
+    },
+    {
+      "id": "che",
+      "nazev": "Chemie",
+      "zkratka": "CH",
+      "barva": "#ec4899"
+    },
+    {
+      "id": "bio",
+      "nazev": "Biologie",
+      "zkratka": "BI",
+      "barva": "#22c55e"
+    },
+    {
+      "id": "inf",
+      "nazev": "Informatika",
+      "zkratka": "IVT",
+      "barva": "#6366f1"
+    }
+  ],
+  "kategorie": {
+    "test": {
+      "label": "Test / Písemka",
+      "class": "cat-test",
+      "ikona": "🔴"
+    },
+    "ukol": {
+      "label": "Domácí úkol",
+      "class": "cat-ukol",
+      "ikona": "🔵"
+    },
+    "projekt": {
+      "label": "Projekt / Referát",
+      "class": "cat-projekt",
+      "ikona": "🟣"
+    },
+    "zkouseni": {
+      "label": "Ústní zkoušení",
+      "class": "cat-zkouseni",
+      "ikona": "🟡"
+    },
+    "ostatni": {
+      "label": "Ostatní akce",
+      "class": "cat-ostatni",
+      "ikona": "🟢"
+    }
+  },
+  "udalosti": [
+    {
+      "id": "1",
+      "title": "Test z kvadratických rovnic",
+      "subject": "Matematika",
+      "category": "test",
+      "offsetDays": 1,
+      "time": "08:55",
+      "note": "Procvičit diskriminant a Viètovy vzorce",
+      "done": false
+    },
+    {
+      "id": "2",
+      "title": "Pracovní list – nepravidelná slovesa",
+      "subject": "Angličtina",
+      "category": "ukol",
+      "offsetDays": 0,
+      "time": "08:00",
+      "note": "Odevzdat na začátku hodiny",
+      "done": false
+    },
+    {
+      "id": "3",
+      "title": "Prezentace: Průmyslová revoluce",
+      "subject": "Dějepis",
+      "category": "projekt",
+      "offsetDays": 4,
+      "time": "11:45",
+      "note": "Skupinový projekt (5–7 slidů)",
+      "done": false
+    },
+    {
+      "id": "4",
+      "title": "Ústní zkoušení – Karel Čapek",
+      "subject": "Český jazyk",
+      "category": "zkouseni",
+      "offsetDays": 6,
+      "time": "",
+      "note": "R.U.R. a Bílá nemoc",
+      "done": false
+    }
+  ]
+}

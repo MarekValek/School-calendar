@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Školní Plánovač – Studentský kalendář</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-icon">🎓</div>
+      <span>Školní Plánovač</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-ghost" id="exportJsonBtn" title="Stáhnout zálohu do JSON">⬇️ Export JSON</button>
+      <label class="file-btn" title="Nahrát data ze souboru JSON">
+        ⬆️ Import JSON
+        <input type="file" id="importJsonInput" accept=".json" hidden />
+      </label>
+      <button class="btn-ghost" id="themeToggle" title="Přepnout tmavý/světlý režim">🌙 Tmavý režim</button>
+      <button class="btn-primary" id="openAddModal">+ Přidat povinnost</button>
+    </div>
+  </header>
+
+  <div class="mobile-tabs">
+    <button class="active" data-tab="calendar">📅 Kalendář</button>
+    <button data-tab="tasks">✅ Úkoly & Termíny</button>
+  </div>
+
+  <main class="container">
+    <section class="card" id="calendarPanel">
+      <div class="filters-bar">
+        <select id="filterSubject">
+          <option value="all">Všechny předměty</option>
+        </select>
+        <select id="filterCategory">
+          <option value="all">Všechny kategorie</option>
+        </select>
+        <label class="checkbox-label">
+          <input type="checkbox" id="hideCompleted" />
+          Skrýt splněné
+        </label>
+      </div>
+
+      <div class="cal-header">
+        <div class="cal-title" id="calTitle"></div>
+        <div class="cal-nav">
+          <button class="btn-ghost" id="prevMonth">◀</button>
+          <button class="btn-ghost" id="todayBtn">Dnes</button>
+          <button class="btn-ghost" id="nextMonth">▶</button>
+        </div>
+      </div>
+
+      <div class="weekdays">
+        <div>Po</div><div>Út</div><div>St</div><div>Čt</div><div>Pá</div><div>So</div><div>Ne</div>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </section>
+
+    <aside class="sidebar" id="tasksPanel">
+      <div class="card">
+        <div class="section-title">
+          <span id="selectedDayTitle">📌 Vybraný den</span>
+          <button class="btn-ghost" id="quickAddDayBtn" style="padding:4px 9px;font-size:0.8rem;">+ Přidat</button>
+        </div>
+        <div class="task-list" id="selectedDayList"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>⏳ Nadcházející termíny</span>
+          <span id="upcomingCount" style="font-size:0.8rem;color:var(--text-muted);"></span>
+        </div>
+        <div class="task-list" id="upcomingList"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h2>Nová školní povinnost</h2>
+      <form id="taskForm">
+        <div class="form-group">
+          <label for="taskTitle">Název</label>
+          <input type="text" id="taskTitle" required placeholder="Co je potřeba udělat nebo se naučit?" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskSubject">Předmět</label>
+            <input type="text" id="taskSubject" required placeholder="Matematika, ČJ, AJ..." list="subjectSuggestions" />
+            <datalist id="subjectSuggestions"></datalist>
+          </div>
+          <div class="form-group">
+            <label for="taskCategory">Kategorie</label>
+            <select id="taskCategory"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="taskDate">Datum termínu</label>
+            <input type="date" id="taskDate" required />
+          </div>
+          <div class="form-group">
+            <label for="taskTime">Čas (volitelné)</label>
+            <input type="time" id="taskTime" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="taskNote">Poznámka (volitelné)</label>
+          <textarea id="taskNote" rows="2" placeholder="Učebnice str. 42, odevzdat přes Teams..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="closeModal">Zrušit</button>
+          <button type="submit" class="btn-primary">Uložit do kalendáře</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
